@@ -15,7 +15,7 @@ public class NotificationTest {
         service.add(new SmsNotification("0559876543", longMsg));
 
         // 3. Valid Email (GHS 0.00, Schedulable)
-        service.add(new EmailNotification("agyekum.leslie@st.ug.edu.gh", "Your semester registration is confirmed."));
+        service.add(new EmailNotification("lagyekum007@st.ug.edu.gh", "Your semester registration is confirmed."));
 
         // 4. Valid Push Notification (GHS 0.00, NOT Schedulable)
         service.add(new PushNotification("tok_student_9827", "New lecture slides uploaded for Session 4."));
@@ -23,11 +23,11 @@ public class NotificationTest {
         // 5. Invalid recipient (should fail sendAll and be skipped in scheduleAll & cost)
         service.add(new EmailNotification("invalid-email.com", "This should not be sent."));
 
-        System.out.println("--- Sending All Notifications ---");
+        System.out.println(" Sending All Notifications");
         double totalCost = service.sendAll();
         System.out.printf("Total Cost of Valid Notifications: GHS %.2f%n", totalCost);
 
-        System.out.println("\n--- Scheduling Valid Schedulable Notifications ---");
+        System.out.println("\nScheduling Valid Schedulable Notifications ");
         service.scheduleAll("2026-12-28 08:00");
     }
 }
